@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIGNAL — Beyond the Observable Universe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --red:#C0152A;
+  --red-bright:#FF1A1A;
+  --red-glow:#8B0000;
+  --cold:#0D1F2D;
+  --ice:#1a3a52;
+  --white:#F0EDE8;
+  --mist:rgba(240,237,232,0.6);
+  --dark:#050608;
+  --font-display:'Bebas Neue',sans-serif;
+  --font-body:'Rajdhani',sans-serif;
+  --font-mono:'Share Tech Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--dark);color:var(--white);font-family:var(--font-body);overflow-x:hidden;cursor:none}
+
+/* CUSTOM CURSOR */
+.cursor{position:fixed;width:8px;height:8px;background:var(--red-bright);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,opacity .2s}
+.cursor-ring{position:fixed;width:32px;height:32px;border:1px solid rgba(255,26,26,0.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .12s ease}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:28px 60px;display:flex;justify-content:space-between;align-items:center;mix-blend-mode:normal}
+nav::after{content:'';position:absolute;bottom:0;left:60px;right:60px;height:1px;background:rgba(240,237,232,0.08)}
+.nav-logo{font-family:var(--font-display);font-size:28px;letter-spacing:6px;color:var(--white);text-decoration:none}
+.nav-logo span{color:var(--red-bright)}
+.nav-links{display:flex;gap:40px;list-style:none}
+.nav-links a{font-family:var(--font-mono);font-size:11px;letter-spacing:3px;color:rgba(240,237,232,0.5);text-decoration:none;text-transform:uppercase;transition:color .3s}
+.nav-links a:hover,.nav-links a.active{color:var(--red-bright)}
+.nav-date{font-family:var(--font-mono);font-size:10px;letter-spacing:2px;color:rgba(240,237,232,0.3)}
+
+/* PAGES */
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+
+/* ===================== HOME PAGE ===================== */
+#home .hero{position:relative;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.7}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(5,6,8,0.2) 0%,rgba(5,6,8,0.1) 40%,rgba(5,6,8,0.85) 100%)}
+.hero-overlay2{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 30%,rgba(5,6,8,0.6) 100%)}
+.hero-content{position:relative;z-index:2;text-align:center;padding:0 40px}
+.hero-eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:6px;color:var(--red-bright);text-transform:uppercase;margin-bottom:24px;opacity:0;animation:fadeUp .8s .4s forwards}
+.hero-title{font-family:var(--font-display);font-size:clamp(80px,12vw,180px);line-height:.9;letter-spacing:4px;color:var(--white);text-shadow:0 0 80px rgba(192,21,42,0.3);opacity:0;animation:fadeUp .8s .6s forwards}
+.hero-title span{color:var(--red-bright);text-shadow:0 0 40px rgba(255,26,26,0.5)}
+.hero-sub{font-family:var(--font-body);font-size:16px;letter-spacing:4px;color:var(--mist);margin-top:24px;font-weight:300;opacity:0;animation:fadeUp .8s .8s forwards}
+.hero-date-badge{display:inline-flex;align-items:center;gap:12px;margin-top:40px;padding:12px 28px;border:1px solid rgba(192,21,42,0.4);background:rgba(192,21,42,0.08);font-family:var(--font-mono);font-size:12px;letter-spacing:3px;color:var(--red-bright);opacity:0;animation:fadeUp .8s 1s forwards}
+.hero-date-badge::before{content:'';width:6px;height:6px;background:var(--red-bright);border-radius:50%;animation:pulse 2s infinite}
+.hero-scroll{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeUp .8s 1.4s forwards}
+.hero-scroll span{font-family:var(--font-mono);font-size:9px;letter-spacing:4px;color:rgba(240,237,232,0.3)}
+.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,rgba(192,21,42,0.6),transparent);animation:scrollDrop 2s infinite}
+
+/* HOME SECTIONS */
+.section{padding:120px 60px}
+.section-inner{max-width:1400px;margin:0 auto}
+.section-label{font-family:var(--font-mono);font-size:10px;letter-spacing:5px;color:var(--red-bright);text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:16px}
+.section-label::before{content:'';flex:none;width:40px;height:1px;background:var(--red)}
+.section-title{font-family:var(--font-display);font-size:clamp(48px,6vw,96px);line-height:1;letter-spacing:2px}
+.section-body{font-size:16px;line-height:1.9;color:rgba(240,237,232,0.65);font-weight:300;max-width:600px}
+
+/* HOME — INTRO SPLIT */
+.home-intro{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.home-intro-image{position:relative;height:560px;overflow:hidden}
+.home-intro-image img{width:100%;height:100%;object-fit:cover;transition:transform 8s ease}
+.home-intro-image:hover img{transform:scale(1.05)}
+.home-intro-image::after{content:'';position:absolute;inset:0;border:1px solid rgba(192,21,42,0.2)}
+.home-intro-coords{position:absolute;bottom:20px;left:20px;font-family:var(--font-mono);font-size:10px;color:rgba(192,21,42,0.7);letter-spacing:2px}
+.home-intro-text{display:flex;flex-direction:column;gap:32px}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(240,237,232,0.06);margin-top:20px}
+.stat-item{padding:28px;background:var(--dark)}
+.stat-num{font-family:var(--font-display);font-size:52px;color:var(--red-bright);line-height:1}
+.stat-label{font-family:var(--font-mono);font-size:10px;letter-spacing:3px;color:rgba(240,237,232,0.4);margin-top:6px}
+
+/* HOME — PAGES GRID */
+.pages-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(240,237,232,0.04)}
+.page-card{position:relative;height:480px;overflow:hidden;cursor:pointer}
+.page-card img{width:100%;height:100%;object-fit:cover;transition:transform 8s ease;filter:brightness(0.6)}
+.page-card:hover img{transform:scale(1.08);filter:brightness(0.8)}
+.page-card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,6,8,0.9) 0%,transparent 60%);transition:background .4s}
+.page-card:hover .page-card-overlay{background:linear-gradient(to top,rgba(192,21,42,0.4) 0%,transparent 70%)}
+.page-card-content{position:absolute;bottom:0;left:0;right:0;padding:36px;transform:translateY(12px);transition:transform .4s}
+.page-card:hover .page-card-content{transform:translateY(0)}
+.page-card-num{font-family:var(--font-mono);font-size:10px;letter-spacing:4px;color:var(--red-bright);margin-bottom:8px}
+.page-card-title{font-family:var(--font-display);font-size:42px;letter-spacing:2px;margin-bottom:8px}
+.page-card-desc{font-family:var(--font-mono);font-size:11px;letter-spacing:2px;color:rgba(240,237,232,0.5);opacity:0;transform:translateY(8px);transition:all .4s .1s}
+.page-card:hover .page-card-desc{opacity:1;transform:translateY(0)}
+.page-card-arrow{position:absolute;top:28px;right:28px;width:36px;height:36px;border:1px solid rgba(192,21,42,0.4);display:flex;align-items:center;justify-content:center;color:var(--red);opacity:0;transition:all .3s}
+.page-card:hover .page-card-arrow{opacity:1;border-color:var(--red-bright);color:var(--red-bright)}
+
+/* HOME — ANOMALY SECTION */
+.anomaly-section{position:relative;overflow:hidden}
+.anomaly-bg{position:absolute;inset:0;z-index:0}
+.anomaly-bg img{width:100%;height:100%;object-fit:cover;opacity:0.25;filter:saturate(0.8)}
+.anomaly-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(5,6,8,0.9) 0%,rgba(13,31,45,0.7) 100%)}
+.anomaly-content{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:120px 60px}
+.anomaly-quote{font-family:var(--font-display);font-size:clamp(32px,4vw,60px);line-height:1.1;letter-spacing:2px;max-width:900px;margin-bottom:40px}
+.anomaly-quote em{font-style:normal;color:var(--red-bright)}
+.anomaly-source{font-family:var(--font-mono);font-size:11px;letter-spacing:3px;color:rgba(240,237,232,0.3)}
+
+/* ===================== DISCOVERY PAGE ===================== */
+#discovery .discovery-hero{position:relative;height:100vh;overflow:hidden;display:flex;align-items:flex-end}
+#discovery .discovery-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(0.5)}
+#discovery .discovery-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,var(--dark) 0%,transparent 60%)}
+.discovery-hero-text{position:relative;z-index:2;padding:80px 60px;max-width:900px}
+.discovery-hero-text h1{font-family:var(--font-display);font-size:clamp(60px,8vw,130px);line-height:.9;letter-spacing:3px;margin-bottom:24px}
+.discovery-hero-text p{font-size:18px;line-height:1.8;color:var(--mist);font-weight:300;max-width:580px}
+
+.timeline{padding:120px 60px;max-width:1400px;margin:0 auto}
+.timeline-header{display:grid;grid-template-columns:1fr 2fr;gap:80px;margin-bottom:80px;align-items:end}
+.timeline-items{position:relative;padding-left:60px}
+.timeline-items::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--red),transparent)}
+.timeline-item{position:relative;padding:0 0 64px 48px}
+.timeline-item::before{content:'';position:absolute;left:-4px;top:6px;width:9px;height:9px;background:var(--red);border-radius:50%;box-shadow:0 0 16px var(--red)}
+.timeline-item-date{font-family:var(--font-mono);font-size:10px;letter-spacing:4px;color:var(--red-bright);margin-bottom:12px}
+.timeline-item-title{font-family:var(--font-display);font-size:36px;letter-spacing:2px;margin-bottom:12px}
+.timeline-item-body{font-size:15px;line-height:1.8;color:rgba(240,237,232,0.55);font-weight:300;max-width:560px}
+
+.discovery-gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:360px 360px;gap:2px;background:rgba(240,237,232,0.04)}
+.gallery-item{overflow:hidden;position:relative}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform 6s ease;filter:brightness(0.7)}
+.gallery-item:hover img{transform:scale(1.06);filter:brightness(0.9)}
+.gallery-item:first-child{grid-row:span 2}
+.gallery-item-label{position:absolute;bottom:16px;left:16px;font-family:var(--font-mono);font-size:9px;letter-spacing:3px;color:rgba(240,237,232,0.4)}
+
+/* ===================== SIGNAL PAGE ===================== */
+#signal-page .signal-hero{position:relative;height:100vh;display:flex;align-items:center;overflow:hidden}
+.signal-hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.5}
+.signal-hero-overlay{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(192,21,42,0.15) 0%,rgba(5,6,8,0.85) 70%)}
+.signal-hero-content{position:relative;z-index:2;padding:0 60px;max-width:800px}
+.signal-hero-content h1{font-family:var(--font-display);font-size:clamp(72px,10vw,160px);line-height:.88;letter-spacing:4px;margin-bottom:32px}
+.signal-hero-content h1 em{font-style:normal;display:block;color:var(--red-bright)}
+.signal-freq{font-family:var(--font-mono);font-size:12px;letter-spacing:4px;color:var(--red-bright);margin-bottom:16px}
+
+/* WAVEFORM */
+.waveform-section{padding:80px 60px;border-top:1px solid rgba(240,237,232,0.06)}
+.waveform-label{font-family:var(--font-mono);font-size:10px;letter-spacing:5px;color:var(--red-bright);margin-bottom:32px;display:flex;align-items:center;gap:16px}
+.waveform-label::before{content:'';width:6px;height:6px;background:var(--red-bright);border-radius:50%;animation:pulse 1.5s infinite}
+.waveform-canvas{width:100%;height:120px;position:relative;overflow:hidden}
+.wave-bars{display:flex;align-items:center;gap:3px;height:100%;justify-content:center}
+.wave-bar{flex:none;width:2px;background:var(--red);border-radius:1px;animation:wavebar var(--d,1s) var(--del,0s) ease-in-out infinite alternate}
+
+.signal-data{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(240,237,232,0.06);margin:60px 0}
+.data-cell{padding:40px 32px;background:var(--dark)}
+.data-cell-label{font-family:var(--font-mono);font-size:9px;letter-spacing:4px;color:rgba(240,237,232,0.3);margin-bottom:16px}
+.data-cell-value{font-family:var(--font-display);font-size:clamp(28px,3vw,48px);color:var(--white);line-height:1}
+.data-cell-value span{font-size:0.5em;color:var(--red-bright)}
+.data-cell-sub{font-family:var(--font-mono);font-size:10px;color:rgba(240,237,232,0.3);margin-top:8px;letter-spacing:2px}
+
+.signal-split{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.signal-split-visual{position:relative;height:600px;overflow:hidden}
+.signal-split-visual img{width:100%;height:100%;object-fit:cover;filter:brightness(0.55)}
+.signal-split-visual::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,transparent,var(--dark))}
+.signal-split-text{padding:80px 60px;display:flex;flex-direction:column;justify-content:center;background:rgba(13,18,22,0.8)}
+.signal-split-text p{font-size:16px;line-height:2;color:rgba(240,237,232,0.6);font-weight:300;margin-bottom:24px}
+.signal-split-text p:first-of-type{font-size:20px;color:rgba(240,237,232,0.85)}
+
+/* ===================== CONTACT PAGE ===================== */
+#contact .contact-hero{position:relative;height:60vh;overflow:hidden;display:flex;align-items:center}
+#contact .contact-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(0.35)}
+#contact .contact-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(5,6,8,0.3),var(--dark))}
+.contact-hero-text{position:relative;z-index:2;padding:0 60px}
+.contact-hero-text h1{font-family:var(--font-display);font-size:clamp(64px,8vw,140px);letter-spacing:4px;line-height:.9}
+.contact-hero-text p{font-family:var(--font-mono);font-size:12px;letter-spacing:4px;color:var(--red-bright);margin-top:20px}
+
+.contact-section{padding:100px 60px}
+.contact-inner{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:100px}
+.contact-info h2{font-family:var(--font-display);font-size:64px;letter-spacing:2px;margin-bottom:32px;line-height:1}
+.contact-info p{font-size:16px;line-height:1.9;color:rgba(240,237,232,0.55);font-weight:300;margin-bottom:48px}
+.contact-details{display:flex;flex-direction:column;gap:0;border:1px solid rgba(240,237,232,0.06)}
+.contact-detail{display:flex;align-items:center;gap:24px;padding:24px 28px;border-bottom:1px solid rgba(240,237,232,0.06)}
+.contact-detail:last-child{border-bottom:none}
+.contact-detail-icon{width:32px;height:32px;border:1px solid rgba(192,21,42,0.4);display:flex;align-items:center;justify-content:center;color:var(--red-bright);font-size:14px;flex:none}
+.contact-detail-info label{font-family:var(--font-mono);font-size:9px;letter-spacing:3px;color:rgba(240,237,232,0.3);display:block;margin-bottom:4px}
+.contact-detail-info span{font-size:14px;letter-spacing:1px;color:var(--white)}
+
+/* FORM */
+.contact-form{display:flex;flex-direction:column;gap:0}
+.form-group{position:relative;border-bottom:1px solid rgba(240,237,232,0.08)}
+.form-group label{position:absolute;top:20px;left:0;font-family:var(--font-mono);font-size:10px;letter-spacing:3px;color:rgba(240,237,232,0.3);pointer-events:none;transition:all .3s;text-transform:uppercase}
+.form-group input,.form-group textarea,.form-group select{width:100%;background:transparent;border:none;outline:none;color:var(--white);font-family:var(--font-body);font-size:16px;padding:40px 0 16px;font-weight:300;letter-spacing:1px;resize:none}
+.form-group select option{background:var(--dark)}
+.form-group input:focus~label,.form-group input:not(:placeholder-shown)~label,
+.form-group textarea:focus~label,.form-group textarea:not(:placeholder-shown)~label{top:8px;font-size:9px;color:var(--red-bright)}
+.form-group input::placeholder,.form-group textarea::placeholder{opacity:0}
+.form-line{height:1px;background:linear-gradient(to right,var(--red),transparent);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.form-group:focus-within .form-line{transform:scaleX(1)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:8px}
+.submit-btn{margin-top:48px;display:inline-flex;align-items:center;gap:16px;padding:18px 48px;border:1px solid rgba(192,21,42,0.5);background:transparent;color:var(--white);font-family:var(--font-display);font-size:22px;letter-spacing:4px;cursor:none;transition:all .4s;position:relative;overflow:hidden}
+.submit-btn::before{content:'';position:absolute;inset:0;background:var(--red);transform:translateX(-100%);transition:transform .4s}
+.submit-btn:hover::before{transform:translateX(0)}
+.submit-btn span{position:relative;z-index:1}
+.submit-btn:hover{border-color:var(--red)}
+
+/* FOOTER */
+footer{padding:60px;border-top:1px solid rgba(240,237,232,0.06);display:flex;justify-content:space-between;align-items:center}
+.footer-logo{font-family:var(--font-display);font-size:24px;letter-spacing:6px;color:rgba(240,237,232,0.3)}
+.footer-logo span{color:var(--red)}
+.footer-copy{font-family:var(--font-mono);font-size:10px;letter-spacing:2px;color:rgba(240,237,232,0.2)}
+.footer-signal{font-family:var(--font-mono);font-size:10px;letter-spacing:2px;color:rgba(192,21,42,0.4);display:flex;align-items:center;gap:8px}
+.footer-signal::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--red);animation:pulse 2s infinite}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.8)}}
+@keyframes scrollDrop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@keyframes wavebar{from{transform:scaleY(0.1)}to{transform:scaleY(1)}}
+@keyframes scanline{0%{transform:translateY(-100%)}100%{transform:translateY(100vh)}}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* NAV ACTIVE */
+.nav-indicator{width:4px;height:4px;background:var(--red-bright);border-radius:50%;display:inline-block;margin-right:8px;animation:pulse 2s infinite}
+
+/* SCANLINE EFFECT */
+.scanline{position:fixed;top:0;left:0;right:0;height:2px;background:rgba(192,21,42,0.05);z-index:500;pointer-events:none;animation:scanline 8s linear infinite;opacity:0.5}
+
+@media(max-width:900px){
+  nav{padding:20px 24px}
+  .section{padding:80px 24px}
+  .home-intro{grid-template-columns:1fr}
+  .pages-grid{grid-template-columns:1fr}
+  .contact-inner{grid-template-columns:1fr;gap:60px}
+  .signal-split{grid-template-columns:1fr}
+  .signal-data{grid-template-columns:1fr 1fr}
+  .discovery-gallery{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .gallery-item:first-child{grid-row:auto}
+  .form-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="scanline"></div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo" onclick="showPage('home')">SIG<span>N</span>AL</a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+    <li><a href="#" onclick="showPage('discovery')" id="nav-discovery">Discovery</a></li>
+    <li><a href="#" onclick="showPage('signal-page')" id="nav-signal">Signal</a></li>
+    <li><a href="#" onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+  </ul>
+  <div class="nav-date">14.03.2026 — 03:47:22 UTC</div>
+</nav>
+
+<!-- ============================== HOME ============================== -->
+<div id="home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <video class="hero-video" autoplay muted loop playsinline>
+      <source src="ElevenLabs_video_veo-3-1-fast_Ultra_cinema____2026-06-07T14_37_12.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="hero-overlay2"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Deep Space Transmission — Origin Unknown</div>
+      <div class="hero-title">SIG<span>N</span>AL</div>
+      <div class="hero-sub">Beyond the Observable Universe</div>
+      <div class="hero-date-badge">March 14, 2026 — Signal Received</div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="home-intro reveal">
+        <div class="home-intro-image">
+          <img src="STRUGGLER_ultra_cinematic_deep_space_scene_mysterious_radio_t_2cabde54-6596-4ffc-bd0d-af0527157aab_2_PhotoGrid.png" alt="Radio telescope">
+          <div class="home-intro-coords">43°37'N 116°51'W — Array Station 7</div>
+        </div>
+        <div class="home-intro-text">
+          <div class="section-label">The Event</div>
+          <h2 class="section-title">We Are No Longer Alone</h2>
+          <p class="section-body">On March 14, 2026, at 03:47:22 UTC, our deep-space array captured a structured electromagnetic transmission originating from a point beyond the observable universe. What we heard changed everything.</p>
+          <div class="stat-grid">
+            <div class="stat-item">
+              <div class="stat-num">93+</div>
+              <div class="stat-label">Billion Light-Years</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">1,427</div>
+              <div class="stat-label">MHz Frequency</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">72</div>
+              <div class="stat-label">Hours of Data</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">0.00</div>
+              <div class="stat-label">% Natural Probability</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE / ANOMALY SECTION -->
+  <section class="anomaly-section reveal">
+    <div class="anomaly-bg">
+      <img src="STRUGGLER_mysterious_glowing_anomaly_in_deep_space_unknown_en_1c9f43df-e190-43bc-b632-04049285cc38_1_PhotoGrid.png" alt="">
+      <div></div>
+    </div>
+    <div class="anomaly-content">
+      <p class="anomaly-source">— Dr. Elena Vasquez, Lead Astrophysicist, March 16 2026</p>
+      <h2 class="anomaly-quote">"The signal exhibits <em>non-random structure</em> at every scale of analysis. This is not noise. This is not a pulsar. This is <em>intelligence</em>."</h2>
+    </div>
+  </section>
+
+  <!-- PAGES NAVIGATION -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-label reveal">Explore</div>
+      <h2 class="section-title reveal" style="margin-bottom:48px">The Mission</h2>
+      <div class="pages-grid reveal">
+        <div class="page-card" onclick="showPage('discovery')">
+          <img src="STRUGGLER_mysterious_unknown_planet_surface_dramatic_alien_re_f971c775-adc6-4bf1-937f-f18a09071535_2_PhotoGrid.png" alt="Discovery">
+          <div class="page-card-overlay"></div>
+          <div class="page-card-content">
+            <div class="page-card-num">01 —</div>
+            <div class="page-card-title">Discovery</div>
+            <div class="page-card-desc">The night everything changed</div>
+          </div>
+          <div class="page-card-arrow">→</div>
+        </div>
+        <div class="page-card" onclick="showPage('signal-page')">
+          <img src="STRUGGLER_mysterious_unknown_planet_surface_dramatic_alien_re_f971c775-adc6-4bf1-937f-f18a09071535_3_PhotoGrid.png" alt="Signal">
+          <div class="page-card-overlay"></div>
+          <div class="page-card-content">
+            <div class="page-card-num">02 —</div>
+            <div class="page-card-title">Signal</div>
+            <div class="page-card-desc">Decoding the transmission</div>
+          </div>
+          <div class="page-card-arrow">→</div>
+        </div>
+        <div class="page-card" onclick="showPage('contact')">
+          <img src="STRUGGLER_dark_futuristic_space_mission_control_room_screens__20109be1-2948-4a71-a840-5d3f9d416c3f_2_PhotoGrid.png" alt="Contact">
+          <div class="page-card-overlay"></div>
+          <div class="page-card-content">
+            <div class="page-card-num">03 —</div>
+            <div class="page-card-title">Contact</div>
+            <div class="page-card-desc">Join the investigation</div>
+          </div>
+          <div class="page-card-arrow">→</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">SIG<span>N</span>AL</div>
+    <div class="footer-signal">Signal Active</div>
+    <div class="footer-copy">© 2026 Signal Research Institute — All data classified</div>
+  </footer>
+</div>
+
+<!-- ============================== DISCOVERY ============================== -->
+<div id="discovery" class="page">
+
+  <section class="discovery-hero">
+    <img src="STRUGGLER_mysterious_unknown_planet_surface_dramatic_alien_re_f971c775-adc6-4bf1-937f-f18a09071535_1_PhotoGrid.png" alt="Discovery">
+    <div class="discovery-hero-text">
+      <div class="section-label" style="margin-bottom:20px">Chapter 01</div>
+      <h1>The<br>Discovery</h1>
+      <p>In the early hours of March 14, 2026, automated systems at Array Station 7 triggered an emergency alert. What followed would become the most significant event in human history.</p>
+    </div>
+  </section>
+
+  <div class="timeline">
+    <div class="timeline-header reveal">
+      <div>
+        <div class="section-label">Timeline</div>
+        <h2 class="section-title">The First 72 Hours</h2>
+      </div>
+      <p class="section-body">A chronological account of the signal's discovery, verification, and classification as non-natural in origin.</p>
+    </div>
+    <div class="timeline-items">
+      <div class="timeline-item reveal">
+        <div class="timeline-item-date">14 March 2026 — 03:47 UTC</div>
+        <h3 class="timeline-item-title">First Contact</h3>
+        <p class="timeline-item-body">Automated alert triggers at Array Station 7. Signal strength anomaly detected on 1,427 MHz — the hydrogen line. Duty operator Dr. Kai Morrison is woken from sleep.</p>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-item-date">14 March 2026 — 06:30 UTC</div>
+        <h3 class="timeline-item-title">Pattern Confirmed</h3>
+        <p class="timeline-item-body">Three independent arrays confirm the signal. Pattern analysis reveals non-random mathematical structure. All natural explanations are eliminated. Protocol Sigma is enacted.</p>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-item-date">14 March 2026 — 18:00 UTC</div>
+        <h3 class="timeline-item-title">Origin Triangulated</h3>
+        <p class="timeline-item-body">Source located beyond the observable universe boundary — cosmologically impossible by current physics. The signal appears to have originated before the Big Bang.</p>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-item-date">15 March 2026 — 09:00 UTC</div>
+        <h3 class="timeline-item-title">Classification: Non-Natural</h3>
+        <p class="timeline-item-body">International committee of 47 astrophysicists unanimously classifies the signal as artificially generated. Global security agencies are briefed. Information blackout initiated.</p>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-item-date">16 March 2026 — 14:22 UTC</div>
+        <h3 class="timeline-item-title">Public Disclosure</h3>
+        <p class="timeline-item-body">In an unprecedented move, full public disclosure is made. The world learns: we are not alone. We have never been alone.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY -->
+  <div class="section" style="padding-top:0">
+    <div class="section-inner">
+      <div class="section-label reveal">Visual Record</div>
+      <h2 class="section-title reveal" style="margin-bottom:32px">Evidence</h2>
+      <div class="discovery-gallery reveal">
+        <div class="gallery-item">
+          <img src="STRUGGLER_mysterious_unknown_planet_surface_dramatic_alien_re_a502a78a-3255-4aa3-975a-41c535d28bf4_3_PhotoGrid.png" alt="">
+          <div class="gallery-item-label">Planet surface — Unknown origin</div>
+        </div>
+        <div class="gallery-item">
+          <img src="STRUGGLER_clear_single_Milky_Way_galaxy_floating_in_pure_blac_ca5e8d40-7e78-4b5f-b311-3cdf216c2a16_3_PhotoGrid.png" alt="">
+          <div class="gallery-item-label">Milky Way — Signal source direction</div>
+        </div>
+        <div class="gallery-item">
+          <img src="STRUGGLER_lone_astronaut_is_too_far_from_earth_floating_in_de_9688693b-4625-4bf3-8852-08a3b08fe809_1_PhotoGrid.png" alt="">
+          <div class="gallery-item-label">Astronaut — Deep space survey</div>
+        </div>
+        <div class="gallery-item">
+          <img src="STRUGGLER_photorealistic_Earth_from_deep_space_dramatic_atmos_aea1e505-0738-4715-9ca2-f584211f21be_0_PhotoGrid.png" alt="">
+          <div class="gallery-item-label">Earth — Final reference point</div>
+        </div>
+        <div class="gallery-item">
+          <img src="STRUGGLER_photorealistic_Earth_from_deep_space_dramatic_atmos_aea1e505-0738-4715-9ca2-f584211f21be_1_PhotoGrid.png" alt="">
+          <div class="gallery-item-label">Earth atmosphere — Signal penetration</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">SIG<span>N</span>AL</div>
+    <div class="footer-signal">Signal Active</div>
+    <div class="footer-copy">© 2026 Signal Research Institute</div>
+  </footer>
+</div>
+
+<!-- ============================== SIGNAL PAGE ============================== -->
+<div id="signal-page" class="page">
+
+  <section class="signal-hero">
+    <video class="signal-hero-video" autoplay muted loop playsinline>
+      <source src="ElevenLabs_video_veo-3-1-fast_The_dark_pla____2026-06-07T14_53_03.mp4" type="video/mp4">
+    </video>
+    <div class="signal-hero-overlay"></div>
+    <div class="signal-hero-content">
+      <div class="signal-freq">Frequency 1427.0 MHz — Hydrogen Line</div>
+      <h1>The<br><em>Signal</em></h1>
+      <p class="section-body" style="margin-top:0;color:rgba(240,237,232,0.6)">72 hours of structured electromagnetic data from beyond the edge of everything we know.</p>
+    </div>
+  </section>
+
+  <!-- WAVEFORM -->
+  <section class="waveform-section">
+    <div class="section-inner" style="max-width:1400px;margin:0 auto">
+      <div class="waveform-label">Live Signal Analysis — Real Time</div>
+      <div class="waveform-canvas">
+        <div class="wave-bars" id="waveBars"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DATA GRID -->
+  <div class="section" style="padding-top:0;padding-bottom:0">
+    <div class="section-inner" style="max-width:1400px;margin:0 auto">
+      <div class="signal-data reveal">
+        <div class="data-cell">
+          <div class="data-cell-label">Signal Origin</div>
+          <div class="data-cell-value">93.6<span>Bn LY</span></div>
+          <div class="data-cell-sub">Beyond observable universe</div>
+        </div>
+        <div class="data-cell">
+          <div class="data-cell-label">Frequency</div>
+          <div class="data-cell-value">1427.0<span>MHz</span></div>
+          <div class="data-cell-sub">Hydrogen line — 21cm</div>
+        </div>
+        <div class="data-cell">
+          <div class="data-cell-label">Duration</div>
+          <div class="data-cell-value">72<span>hrs</span></div>
+          <div class="data-cell-sub">Continuous — non-repeating</div>
+        </div>
+        <div class="data-cell">
+          <div class="data-cell-label">Pattern Type</div>
+          <div class="data-cell-value">Π<span>encoded</span></div>
+          <div class="data-cell-sub">Mathematical sequence</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIGNAL SPLIT -->
+  <div class="signal-split reveal">
+    <div class="signal-split-visual">
+      <img src="STRUGGLER_TON_618_ultra_massive_black_hole_impossibly_large_s_a612b57f-1258-443b-9bfd-dbdeed849856_2.png" alt="Black hole">
+    </div>
+    <div class="signal-split-text">
+      <div class="section-label">Decoding</div>
+      <h2 class="section-title" style="font-size:clamp(40px,4vw,72px);margin-bottom:32px">What We Found</h2>
+      <p>The signal is not a simple pattern. Embedded within the electromagnetic noise is a layered structure of mathematical constants — pi, the golden ratio, prime sequences — arranged in three-dimensional space.</p>
+      <p>At its deepest layer, researchers identified what appears to be a coordinate system. Not pointing back at the sender. Pointing at us. It knows we exist. It knows where we are.</p>
+      <p style="font-family:var(--font-mono);font-size:11px;letter-spacing:3px;color:var(--red-bright);margin-top:16px">Classification: SIGMA-7 — Eyes Only</p>
+    </div>
+  </div>
+
+  <!-- BLACK HOLE IMAGE -->
+  <div class="section reveal">
+    <div class="section-inner" style="max-width:1400px;margin:0 auto">
+      <div class="section-label">Origin Point</div>
+      <h2 class="section-title" style="margin-bottom:40px">TON 618 — The Source</h2>
+      <div style="position:relative;height:500px;overflow:hidden">
+        <img src="STRUGGLER_clear_TON_618_ultra_massive_black_hole_impossibly_l_6ba91a29-bfec-48f6-968f-a9aec83ce11b_2_PhotoGrid.png" alt="TON 618" style="width:100%;height:100%;object-fit:cover;filter:brightness(0.7)">
+        <div style="position:absolute;inset:0;background:linear-gradient(to right,var(--dark),transparent 30%,transparent 70%,var(--dark))"></div>
+        <div style="position:absolute;bottom:40px;left:40px;font-family:var(--font-mono);font-size:11px;letter-spacing:3px;color:rgba(240,237,232,0.4)">TON 618 — 10.4 billion solar masses — 10.4 billion light-years distant</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">SIG<span>N</span>AL</div>
+    <div class="footer-signal">Signal Active</div>
+    <div class="footer-copy">© 2026 Signal Research Institute</div>
+  </footer>
+</div>
+
+<!-- ============================== CONTACT ============================== -->
+<div id="contact" class="page">
+
+  <section class="contact-hero">
+    <img src="STRUGGLER_ultra_cinematic_deep_space_scene_mysterious_radio_t_2cabde54-6596-4ffc-bd0d-af0527157aab_0_PhotoGrid.png" alt="Antenna">
+    <div class="contact-hero-text">
+      <h1>Transmit</h1>
+      <p>Open a channel — Signal Research Institute</p>
+    </div>
+  </section>
+
+  <div class="contact-section">
+    <div class="contact-inner">
+      <div class="contact-info reveal">
+        <div class="section-label">Get in Touch</div>
+        <h2>Join the<br>Investigation</h2>
+        <p>We are assembling the brightest minds on Earth to decode what was sent to us. If you believe you can contribute, we want to hear from you. Time is critical.</p>
+        <div class="contact-details">
+          <div class="contact-detail">
+            <div class="contact-detail-icon">⊕</div>
+            <div class="contact-detail-info">
+              <label>Location</label>
+              <span>Array Station 7 — 43°37'N 116°51'W</span>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">◎</div>
+            <div class="contact-detail-info">
+              <label>Frequency</label>
+              <span>1427.0 MHz — Always Listening</span>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">✦</div>
+            <div class="contact-detail-info">
+              <label>Classification</label>
+              <span>SIGMA-7 — Cleared Personnel Only</span>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">→</div>
+            <div class="contact-detail-info">
+              <label>Response Time</label>
+              <span>Priority review — 72 hours</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="section-label">Transmission Form</div>
+        <div class="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <input type="text" id="fname" placeholder="First Name">
+              <label for="fname">First Name</label>
+              <div class="form-line"></div>
+            </div>
+            <div class="form-group">
+              <input type="text" id="lname" placeholder="Last Name">
+              <label for="lname">Last Name</label>
+              <div class="form-line"></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <input type="email" id="email" placeholder="Email">
+            <label for="email">Email Address</label>
+            <div class="form-line"></div>
+          </div>
+          <div class="form-group">
+            <input type="text" id="org" placeholder="Organization">
+            <label for="org">Organization / Institution</label>
+            <div class="form-line"></div>
+          </div>
+          <div class="form-group">
+            <select id="dept">
+              <option value="" disabled selected></option>
+              <option>Astrophysics & Signal Analysis</option>
+              <option>Mathematics & Pattern Recognition</option>
+              <option>Linguistics & Communication Theory</option>
+              <option>Quantum Physics</option>
+              <option>Media & Documentation</option>
+              <option>Other — Classified</option>
+            </select>
+            <label for="dept">Area of Expertise</label>
+            <div class="form-line"></div>
+          </div>
+          <div class="form-group">
+            <textarea id="msg" rows="5" placeholder="Message"></textarea>
+            <label for="msg">Your Transmission</label>
+            <div class="form-line"></div>
+          </div>
+          <button class="submit-btn">
+            <span>Send Transmission →</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ASTRONAUT FULL WIDTH -->
+  <div style="position:relative;height:400px;overflow:hidden;margin-top:40px">
+    <img src="STRUGGLER_lone_astronaut_is_too_far_from_earth_floating_in_de_ad05ee46-bb08-4b60-a599-c603e8d94991_0_PhotoGrid.png" alt="Astronaut" style="width:100%;height:100%;object-fit:cover;filter:brightness(0.45);object-position:center 20%">
+    <div style="position:absolute;inset:0;background:linear-gradient(to bottom,var(--dark),transparent 30%,transparent 70%,var(--dark))"></div>
+    <div style="position:absolute;bottom:50%;top:50%;transform:translateY(-50%);left:0;right:0;text-align:center;font-family:var(--font-display);font-size:clamp(20px,3vw,40px);letter-spacing:6px;color:rgba(240,237,232,0.25)">ARE YOU READY FOR WHAT COMES NEXT</div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">SIG<span>N</span>AL</div>
+    <div class="footer-signal">Signal Active</div>
+    <div class="footer-copy">© 2026 Signal Research Institute — All transmissions monitored</div>
+  </footer>
+</div>
+
+<script>
+// PAGE NAVIGATION
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  const navId = id === 'signal-page' ? 'nav-signal' : 'nav-' + (id === 'home' ? 'home' : id);
+  const el = document.getElementById(navId);
+  if(el) el.classList.add('active');
+  window.scrollTo(0,0);
+  initReveal();
+  return false;
+}
+
+// CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px'});
+function animRing(){rx+=(mx-rx)*0.1;ry+=(my-ry)*0.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)}
+animRing();
+document.querySelectorAll('a,button,.page-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.width='16px';cursor.style.height='16px';ring.style.width='50px';ring.style.height='50px'});
+  el.addEventListener('mouseleave',()=>{cursor.style.width='8px';cursor.style.height='8px';ring.style.width='32px';ring.style.height='32px'});
+});
+
+// SCROLL REVEAL
+function initReveal(){
+  const items = document.querySelectorAll('.page.active .reveal');
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach((e,i)=>{
+      if(e.isIntersecting){
+        setTimeout(()=>e.target.classList.add('visible'),i*80);
+        obs.unobserve(e.target);
+      }
+    });
+  },{threshold:0.1});
+  items.forEach(el=>{el.classList.remove('visible');obs.observe(el)});
+}
+initReveal();
+
+// WAVEFORM BARS
+const container = document.getElementById('waveBars');
+if(container){
+  const count = 180;
+  for(let i=0;i<count;i++){
+    const bar = document.createElement('div');
+    bar.className='wave-bar';
+    const h = 10 + Math.random()*90;
+    const d = 0.4+Math.random()*0.8;
+    const del = Math.random()*1.5;
+    bar.style.cssText=`height:${h}%;--d:${d}s;--del:${del}s;opacity:${0.3+Math.random()*0.7}`;
+    container.appendChild(bar);
+  }
+}
+
+// NAV SCROLL EFFECT
+window.addEventListener('scroll',()=>{
+  const nav = document.getElementById('mainNav');
+  if(window.scrollY > 60){
+    nav.style.background='rgba(5,6,8,0.92)';
+    nav.style.backdropFilter='blur(20px)';
+  } else {
+    nav.style.background='transparent';
+    nav.style.backdropFilter='none';
+  }
+});
+</script>
+</body>
+</html>
